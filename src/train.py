@@ -6,23 +6,32 @@ import torch
 import torch.nn as nn
 from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import DataLoader, Subset
-from torchvision import models
 from src.split import split_data
+import time
 
 SEEDS = [42, 123, 999]
 
 class EuroSAT(nn.Module):
-    def __init__(self, in_channels=3, image_size=64, num_classes=10, hidden_size=128, dropout_rate=0.1):
+    def __init__(self, in_channels=3, out_channels=16, image_size=64, num_classes=10, hidden_size=128, dropout_rate=0.3):
         super().__init__()
-        num_features = in_channels * image_size * image_size
+        pooled_size = image_size // 2
+        num_features = out_channels * pooled_size * pooled_size
+        self.m = nn.Conv2d(in_channels, out_channels, kernel_size=3, padding=1, stride=1)
+        self.B = nn.BatchNorm2d(out_channels)
         self.z1 = nn.Linear(num_features, hidden_size)
         self.relu = nn.ReLU()
         self.dropout = nn.Dropout(dropout_rate)
+        self.p = nn.MaxPool2d(kernel_size=2, stride=2)
         self.z2 = nn.Linear(hidden_size, num_classes)
 
     def forward(self, x):
+        x = self.m(x)
+        x = self.B(x)
+        x = self.relu(x)
+        x = self.p(x)
         x = torch.flatten(x, 1)
-        x = self.relu(self.z1(x))
+        x = self.z1(x)
+        x = self.relu(x)
         x = self.dropout(x)
         x = self.z2(x)
         return x
@@ -124,6 +133,7 @@ def train_model(model, train_loader, val_loader, loss_fn, optimizer, epochs, che
     val_losses = []
     best_val_loss = float("inf")
     best_epoch = 0
+    total_start = time.perf_counter()
 
     if resume and pathlib.Path(resume_path).exists():
         start_epoch, best_val_loss, best_epoch, history = load_checkpoint(
@@ -137,6 +147,7 @@ def train_model(model, train_loader, val_loader, loss_fn, optimizer, epochs, che
         for epoch in range(start_epoch, epochs):
             model.train()
             epoch_loss = 0.0
+            epoch_start = time.perf_counter()
 
             for batch_X, batch_y in train_loader:
                 batch_X = batch_X.to(device)
@@ -180,8 +191,8 @@ def train_model(model, train_loader, val_loader, loss_fn, optimizer, epochs, che
                 metadata=metadata,
                 include_rng=True,
             )
-
-            print(f"Epoch {epoch + 1}/{epochs} | Train Loss: {avg_loss:.4f} | Val Loss: {val_loss:.4f}")
+            epoch_time = time.perf_counter() - epoch_start
+            print(f"Epoch {epoch + 1}/{epochs} | Train Loss: {avg_loss:.4f} | Val Loss: {val_loss:.4f} |Time: {epoch_time:.1f}s")
     except KeyboardInterrupt:
         print(f"\nTraining interrupted! Safely saved up to epoch {len(train_losses)} in {resume_path}.")
         return train_losses, val_losses, best_epoch, best_val_loss, True
@@ -216,7 +227,7 @@ def plot_losses(train_losses, val_losses, save_path=None):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
-    parser.add_argument("--epochs", type=int, default=50)
+    parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--plot", action="store_true")
@@ -232,7 +243,7 @@ def main(argv=None):
     train_loader, val_loader, test_loader, num_classes, class_names = split_data(data_dir=args.data_dir)
     epochs = args.epochs
     if args.smoke:
-        epochs = min(epochs, 2)
+        epochs = min(epochs, 10)
         smoke_size = min(256, len(train_loader.dataset))
         smoke_subset = Subset(train_loader.dataset, range(smoke_size))
         train_loader = DataLoader(smoke_subset, batch_size= train_loader.batch_size, shuffle=True)
@@ -252,6 +263,11 @@ def main(argv=None):
     resume_path = out_path.with_name("last_" + out_path.name)
 
     metadata = {
+        "model_type": "small_cnn",
+        "input_size": 64,
+        "out_channels": 16,
+        "norm_mean": [0.485, 0.456, 0.406],
+        "norm_std": [0.229, 0.224, 0.225],
         "seed": args.seed,
         "num_classes": num_classes,
         "class_names": class_names,

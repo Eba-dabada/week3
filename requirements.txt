@@ -29,5 +29,6 @@ setuptools==84.2.1
 sympy==1.14.0
 threadpoolctl==3.8.0
 torch==2.14.1
+torchvision==0.29.1
 typing_extensions==4.16.0
 tzdata==2026.6

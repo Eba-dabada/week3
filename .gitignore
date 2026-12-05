@@ -4,8 +4,8 @@ venv/
 .venv/
 models/*
 data/*
-splits/*
-logs/*
+runs/*
+reports/*
 *.pt
 .pytest_cache/
 build/
