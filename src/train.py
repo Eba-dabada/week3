@@ -135,7 +135,10 @@ def train_model(model, train_loader, val_loader, loss_fn, optimizer, epochs, che
     best_epoch = 0
     total_start = time.perf_counter()
 
-    if resume and pathlib.Path(resume_path).exists():
+    if resume:
+        resume_file = pathlib.Path(resume_path)
+        if not resume_path.exists():
+            raise FileNotFoundError(f"--resume was passed, but checkpoint file does not exist: {resume_file}")
         start_epoch, best_val_loss, best_epoch, history = load_checkpoint(
             resume_path, model, optimizer=optimizer, map_location=device, restore_rng=True
         )
@@ -243,7 +246,7 @@ def main(argv=None):
     train_loader, val_loader, test_loader, num_classes, class_names = split_data(data_dir=args.data_dir)
     epochs = args.epochs
     if args.smoke:
-        epochs = min(epochs, 10)
+        epochs = min(epochs, 2)
         smoke_size = min(256, len(train_loader.dataset))
         smoke_subset = Subset(train_loader.dataset, range(smoke_size))
         train_loader = DataLoader(smoke_subset, batch_size= train_loader.batch_size, shuffle=True)

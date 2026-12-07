@@ -7,7 +7,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, Subset
 from torchvision.models import ResNet18_Weights
 from src.train import get_metrics, evaluate, get_prediction, save_checkpoint, plot_losses, train_model
-from src.split import get_split_indices, split_data
+from src.split import split_data
 from torchvision.transforms import v2
 
 class New_Head(nn.Module):
@@ -56,7 +56,7 @@ def main(argv=None):
     train_loader, val_loader, test_loader, num_classes, class_names = split_data(data_dir=args.data_dir, train_transform=train_transform, eval_transform=eval_transform)
     epochs = args.epochs
     if args.smoke:
-        epochs = min(epochs, 10)
+        epochs = min(epochs, 2)
         smoke_size = min(256, len(train_loader.dataset))
         smoke_subset = Subset(train_loader.dataset, range(smoke_size))
         train_loader = DataLoader(smoke_subset, batch_size= train_loader.batch_size, shuffle=True)
