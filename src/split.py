@@ -12,12 +12,14 @@ def get_transform():
     train_transform = v2.Compose([
         v2.RandomHorizontalFlip(p=0.5),
         v2.RandomVerticalFlip(p=0.5),
+        v2.Resize((64, 64)),
         v2.ToImage(),
         v2.ToDtype(torch.float32, scale=True),
         v2.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
     ])
 
     eval_transform = v2.Compose([
+        v2.Resize((64, 64)),
         v2.ToImage(),
         v2.ToDtype(torch.float32, scale=True),
         v2.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
@@ -48,8 +50,12 @@ def get_split_indices(dataset):
     }
 
 
-def split_data(data_dir="./data", split_indices=None, batch_size=128):
-    train_transform, eval_transform = get_transform()
+def split_data(data_dir="./data", split_indices=None, batch_size=128, train_transform=None, eval_transform=None):
+    default_train, default_eval = get_transform()
+    if train_transform is None:
+        train_transform = default_train
+    if eval_transform is None:
+        eval_transform = default_eval
     train_base = datasets.EuroSAT(root=data_dir, download=True, transform=train_transform)
     eval_base = datasets.EuroSAT(root=data_dir, download=False, transform=eval_transform)
 
@@ -59,9 +65,9 @@ def split_data(data_dir="./data", split_indices=None, batch_size=128):
     test_dataset = Subset(eval_base, indices["test"])
 
 
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
-    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
-    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=2, persistent_workers=True)
+    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=2, persistent_workers=True)
+    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False, num_workers=2, persistent_workers=True)
 
     num_classes = len(train_base.classes)
     class_names = train_base.classes
