@@ -1,0 +1,81 @@
+{
+  "metrics": {
+    "accuracy": 0.8024074074074075,
+    "f1": 0.79369861391388
+  },
+  "per_class": {
+    "AnnualCrop": {
+      "precision": 0.8108974358974359,
+      "recall": 0.8433333333333334,
+      "f1-score": 0.826797385620915,
+      "support": 600.0
+    },
+    "Forest": {
+      "precision": 0.9496644295302014,
+      "recall": 0.9433333333333334,
+      "f1-score": 0.9464882943143813,
+      "support": 600.0
+    },
+    "HerbaceousVegetation": {
+      "precision": 0.7075306479859895,
+      "recall": 0.6733333333333333,
+      "f1-score": 0.6900085397096499,
+      "support": 600.0
+    },
+    "Highway": {
+      "precision": 0.5825242718446602,
+      "recall": 0.6,
+      "f1-score": 0.5911330049261084,
+      "support": 500.0
+    },
+    "Industrial": {
+      "precision": 0.8783783783783784,
+      "recall": 0.91,
+      "f1-score": 0.8939096267190569,
+      "support": 500.0
+    },
+    "Pasture": {
+      "precision": 0.7777777777777778,
+      "recall": 0.8225,
+      "f1-score": 0.7995139732685298,
+      "support": 400.0
+    },
+    "PermanentCrop": {
+      "precision": 0.7054631828978623,
+      "recall": 0.594,
+      "f1-score": 0.6449511400651465,
+      "support": 500.0
+    },
+    "Residential": {
+      "precision": 0.8920634920634921,
+      "recall": 0.9366666666666666,
+      "f1-score": 0.9138211382113821,
+      "support": 600.0
+    },
+    "River": {
+      "precision": 0.673469387755102,
+      "recall": 0.66,
+      "f1-score": 0.6666666666666666,
+      "support": 500.0
+    },
+    "SeaLake": {
+      "precision": 0.954248366013072,
+      "recall": 0.9733333333333334,
+      "f1-score": 0.9636963696369637,
+      "support": 600.0
+    },
+    "accuracy": 0.8024074074074075,
+    "macro avg": {
+      "precision": 0.7932017370143971,
+      "recall": 0.7956500000000001,
+      "f1-score": 0.79369861391388,
+      "support": 5400.0
+    },
+    "weighted avg": {
+      "precision": 0.7999391378598568,
+      "recall": 0.8024074074074075,
+      "f1-score": 0.8004857120355326,
+      "support": 5400.0
+    }
+  }
+}
