@@ -28,8 +28,6 @@ jobs:
           pip install .
 
       - name: Run tests
-        run: python -m pytes
-      - name: Run tests
         run: python -m pytest
 
       - name: Smoke train
