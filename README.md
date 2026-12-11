@@ -212,49 +212,136 @@ week3/
 └── requirements.txt
 ```
 
-## How to use
+## How to Use
 
-Install:
+### Installation
+
+Requires **Python 3.12**. Check your installed version:
+
+```bash
+python --version
+```
+
+If you don't have Python 3.12, download it from [python.org](https://www.python.org/downloads/).
+
+On Windows, make sure to check **"Add python.exe to PATH"** during installation.
+
+Open a terminal in the project folder, then follow the instructions for your operating system.
+
+### 1. Create and Activate a Virtual Environment
+
+**Windows (PowerShell or Command Prompt)**
+
+```bash
+py -3.12 -m venv venv
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+
+```bash
+python3.12 -m venv venv
+source venv/bin/activate
+```
+
+### 2. Install Dependencies
+
+Upgrade pip and install the required packages:
+
+```bash
+python -m pip install --upgrade pip
+```
+
+Install the CPU version of PyTorch:
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+```
+
+Install the remaining dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
 
-Download and verify the data (SHA-256 checked):
+Verify the PyTorch installation:
+
+```bash
+python -c "import torch; print(torch.__version__)"
+```
+
+### 3. Download and Verify the Dataset
+
+Download the dataset and verify its SHA-256 checksum:
+
 ```bash
 python -m src.preprocess
 ```
 
-Save the split indices (60/20/20, seed 42):
+### 4. Save the Dataset Split
+
+Generate and save the dataset split indices using a 60/20/20 ratio and seed 42:
+
 ```bash
 python -m src.split --out runs/split.json
 ```
 
-Train a model (`--seed` changes initialisation, shuffling and augmentation, not the split; give every run its own `--out`):
+### 5. Train the Models
+
+Train the models using the following commands:
+
 ```bash
-python -m src.train    --seed 42 --epochs 30 --out runs/cnn_s42.pt
-python -m src.frozen   --seed 42 --epochs 30 --out runs/frozen_s42.pt
+python -m src.train --seed 42 --epochs 30 --out runs/cnn_s42.pt
+
+python -m src.frozen --seed 42 --epochs 30 --out runs/frozen_s42.pt
+
 python -m src.finetune --seed 42 --epochs 30 --out runs/finetune_s42.pt
 ```
 
-Quick smoke run (small subset, 2 epochs):
+**Note:**
+- `--seed` controls initialization, shuffling, and augmentation.
+- It does not change the dataset split.
+- Give every training run its own `--out` path.
+
+### 6. Run a Quick Smoke Test
+
+Run a smaller training session using a limited dataset subset and 2 epochs:
+
 ```bash
 python -m src.train --smoke --out runs/smoke.pt
 ```
 
-Resume an interrupted run:
+### 7. Resume an Interrupted Training Run
+
+Use `--resume` to continue an interrupted training session:
+
 ```bash
 python -m src.train --seed 42 --epochs 30 --out runs/cnn_s42.pt --resume
 ```
 
-Evaluate a checkpoint on validation (`--model` is `eurosat`, `frozen` or `finetune`):
+### 8. Evaluate a Trained Model
+
+Evaluate a checkpoint using the validation dataset:
+
 ```bash
 python -m src.evaluate --model finetune --checkpoint runs/finetune_s42.pt \
-  --data-dir data --split val --metrics-out results/val/finetune_s42.json
+    --data-dir data --split val --metrics-out results/val/finetune_s42.json
 ```
 
-`--split` defaults to `test`. Use `--split val` for everything except the single final test run.
+Available models:
+- `eurosat`
+- `frozen`
+- `finetune`
 
-Run the tests:
+**Important:**
+- `--split` defaults to `test`.
+- Use `--split val` for development and model comparisons.
+- Run the test dataset only once for the final evaluation.
+
+### 9. Run the Tests
+
+Execute the test suite using pytest:
+
 ```bash
 python -m pytest
 ```
