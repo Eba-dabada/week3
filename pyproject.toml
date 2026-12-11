@@ -3,11 +3,11 @@ pythonpath = ["."]
 
 [tool.reproduce]
 train_smoke = ["-m", "src.train", "--smoke", "--out", "runs/smoke.pt"]
-evaluate = ["-m", "src.evaluate", "--checkpoint", "{checkpoint}", "--metrics-out", "{metrics_out}"]
+evaluate = ["-m", "src.evaluate", "--model", "finetune", "--data-dir", "./data", "--checkpoint", "{checkpoint}", "--metrics-out", "{metrics_out}"]
 split = ["-m", "src.split", "--out", "{split_out}"]
-checkpoint_url = "/"
+checkpoint_url = "https://github.com/Eba-dabada/week3/releases/download/v1.0.0/finetune_model.pt"
 metric_name = "macro_f1"
-metric_value = 0.0
+metric_value = 0.9801
 tolerance = 0.01
 
 [tool.setuptools]
