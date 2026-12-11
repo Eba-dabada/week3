@@ -1,0 +1,81 @@
+{
+  "metrics": {
+    "accuracy": 0.9418518518518518,
+    "f1": 0.9402609957291735
+  },
+  "per_class": {
+    "AnnualCrop": {
+      "precision": 0.9667250437828371,
+      "recall": 0.92,
+      "f1-score": 0.9427839453458582,
+      "support": 600.0
+    },
+    "Forest": {
+      "precision": 0.9796954314720813,
+      "recall": 0.965,
+      "f1-score": 0.9722921914357683,
+      "support": 600.0
+    },
+    "HerbaceousVegetation": {
+      "precision": 0.9185667752442996,
+      "recall": 0.94,
+      "f1-score": 0.929159802306425,
+      "support": 600.0
+    },
+    "Highway": {
+      "precision": 0.8805394990366089,
+      "recall": 0.914,
+      "f1-score": 0.8969578017664377,
+      "support": 500.0
+    },
+    "Industrial": {
+      "precision": 0.9636363636363636,
+      "recall": 0.954,
+      "f1-score": 0.9587939698492463,
+      "support": 500.0
+    },
+    "Pasture": {
+      "precision": 0.9261083743842364,
+      "recall": 0.94,
+      "f1-score": 0.9330024813895782,
+      "support": 400.0
+    },
+    "PermanentCrop": {
+      "precision": 0.8940269749518305,
+      "recall": 0.928,
+      "f1-score": 0.9106967615309126,
+      "support": 500.0
+    },
+    "Residential": {
+      "precision": 0.9667221297836939,
+      "recall": 0.9683333333333334,
+      "f1-score": 0.9675270607826811,
+      "support": 600.0
+    },
+    "River": {
+      "precision": 0.9188640973630832,
+      "recall": 0.906,
+      "f1-score": 0.9123867069486404,
+      "support": 500.0
+    },
+    "SeaLake": {
+      "precision": 0.9864636209813875,
+      "recall": 0.9716666666666667,
+      "f1-score": 0.979009235936188,
+      "support": 600.0
+    },
+    "accuracy": 0.9418518518518518,
+    "macro avg": {
+      "precision": 0.9401348310636424,
+      "recall": 0.9407,
+      "f1-score": 0.9402609957291735,
+      "support": 5400.0
+    },
+    "weighted avg": {
+      "precision": 0.9425704848159661,
+      "recall": 0.9418518518518518,
+      "f1-score": 0.9420522137199264,
+      "support": 5400.0
+    }
+  }
+}

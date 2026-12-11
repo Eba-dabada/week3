@@ -1,0 +1,81 @@
+{
+  "metrics": {
+    "accuracy": 0.9805555555555555,
+    "f1": 0.9801298659131359
+  },
+  "per_class": {
+    "AnnualCrop": {
+      "precision": 0.9879518072289156,
+      "recall": 0.9566666666666667,
+      "f1-score": 0.9720575783234547,
+      "support": 600.0
+    },
+    "Forest": {
+      "precision": 0.9884488448844885,
+      "recall": 0.9983333333333333,
+      "f1-score": 0.9933665008291874,
+      "support": 600.0
+    },
+    "HerbaceousVegetation": {
+      "precision": 0.976271186440678,
+      "recall": 0.96,
+      "f1-score": 0.9680672268907563,
+      "support": 600.0
+    },
+    "Highway": {
+      "precision": 0.9861111111111112,
+      "recall": 0.994,
+      "f1-score": 0.9900398406374502,
+      "support": 500.0
+    },
+    "Industrial": {
+      "precision": 0.9959183673469387,
+      "recall": 0.976,
+      "f1-score": 0.9858585858585859,
+      "support": 500.0
+    },
+    "Pasture": {
+      "precision": 0.9772151898734177,
+      "recall": 0.965,
+      "f1-score": 0.9710691823899371,
+      "support": 400.0
+    },
+    "PermanentCrop": {
+      "precision": 0.924953095684803,
+      "recall": 0.986,
+      "f1-score": 0.9545014520813165,
+      "support": 500.0
+    },
+    "Residential": {
+      "precision": 0.9787581699346405,
+      "recall": 0.9983333333333333,
+      "f1-score": 0.9884488448844885,
+      "support": 600.0
+    },
+    "River": {
+      "precision": 0.9878787878787879,
+      "recall": 0.978,
+      "f1-score": 0.9829145728643216,
+      "support": 500.0
+    },
+    "SeaLake": {
+      "precision": 1.0,
+      "recall": 0.99,
+      "f1-score": 0.9949748743718593,
+      "support": 600.0
+    },
+    "accuracy": 0.9805555555555555,
+    "macro avg": {
+      "precision": 0.9803506560383781,
+      "recall": 0.9802333333333333,
+      "f1-score": 0.9801298659131359,
+      "support": 5400.0
+    },
+    "weighted avg": {
+      "precision": 0.980958289269152,
+      "recall": 0.9805555555555555,
+      "f1-score": 0.9805988729364186,
+      "support": 5400.0
+    }
+  }
+}

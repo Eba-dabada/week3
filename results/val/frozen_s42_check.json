@@ -1,0 +1,81 @@
+{
+  "metrics": {
+    "accuracy": 0.9396296296296296,
+    "f1": 0.9369948059608081
+  },
+  "per_class": {
+    "AnnualCrop": {
+      "precision": 0.9565217391304348,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9361702127659575,
+      "support": 600.0
+    },
+    "Forest": {
+      "precision": 0.9915682967959528,
+      "recall": 0.98,
+      "f1-score": 0.9857502095557418,
+      "support": 600.0
+    },
+    "HerbaceousVegetation": {
+      "precision": 0.9486754966887417,
+      "recall": 0.955,
+      "f1-score": 0.9518272425249169,
+      "support": 600.0
+    },
+    "Highway": {
+      "precision": 0.8809523809523809,
+      "recall": 0.888,
+      "f1-score": 0.8844621513944223,
+      "support": 500.0
+    },
+    "Industrial": {
+      "precision": 0.9591002044989775,
+      "recall": 0.938,
+      "f1-score": 0.948432760364004,
+      "support": 500.0
+    },
+    "Pasture": {
+      "precision": 0.9181141439205955,
+      "recall": 0.925,
+      "f1-score": 0.9215442092154421,
+      "support": 400.0
+    },
+    "PermanentCrop": {
+      "precision": 0.875,
+      "recall": 0.938,
+      "f1-score": 0.9054054054054054,
+      "support": 500.0
+    },
+    "Residential": {
+      "precision": 0.9572368421052632,
+      "recall": 0.97,
+      "f1-score": 0.9635761589403974,
+      "support": 600.0
+    },
+    "River": {
+      "precision": 0.8931451612903226,
+      "recall": 0.886,
+      "f1-score": 0.8895582329317269,
+      "support": 500.0
+    },
+    "SeaLake": {
+      "precision": 0.9898648648648649,
+      "recall": 0.9766666666666667,
+      "f1-score": 0.9832214765100671,
+      "support": 600.0
+    },
+    "accuracy": 0.9396296296296296,
+    "macro avg": {
+      "precision": 0.9370179130247533,
+      "recall": 0.9373333333333334,
+      "f1-score": 0.9369948059608081,
+      "support": 5400.0
+    },
+    "weighted avg": {
+      "precision": 0.9403083101278209,
+      "recall": 0.9396296296296296,
+      "f1-score": 0.9397915072059639,
+      "support": 5400.0
+    }
+  }
+}
