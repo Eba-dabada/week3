@@ -1,0 +1,27 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.reproduce]
+train_smoke = ["-m", "src.train", "--smoke", "--out", "runs/smoke.pt"]
+evaluate = ["-m", "src.evaluate", "--checkpoint", "{checkpoint}", "--metrics-out", "{metrics_out}"]
+split = ["-m", "src.split", "--out", "{split_out}"]
+checkpoint_url = "/"
+metric_name = "macro_f1"
+metric_value = 0.0
+tolerance = 0.01
+
+[tool.setuptools]
+packages = ["src"]
+
+[project]
+name = "eurosat-classifier"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "torch==2.14.1",
+    "numpy==2.2.0",
+    "pandas==3.1.1",
+    "scikit-learn==1.6.0",
+    "matplotlib==3.10.0",
+    "torchvision==0.29.1",
+]
