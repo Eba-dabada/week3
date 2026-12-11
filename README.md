@@ -330,7 +330,7 @@ Comparing all 10 classes shows where pretraining removes errors and where subtle
 ### Test confusion matrices (seed 42)
 | Small CNN (scratch) | Frozen ResNet18 + head | Fine-Tuned ResNet18 (Recommended) |
 | :---: | :---: | :---: |
-| ![Small CNN test confusion matrix](results\test\test_eurosat_cm.png) | ![Frozen ResNet18 test confusion matrix](results\test\test_frozen_cm.png) | ![Fine-Tuned ResNet18 test confusion matrix](results\test\test_finetune_cm.png) |
+| ![Small CNN test confusion matrix](results/test/test_eurosat_cm.png) | ![Frozen ResNet18 test confusion matrix](results/test/test_frozen_cm.png) | ![Fine-Tuned ResNet18 test confusion matrix](results/test/test_finetune_cm.png) |
 
 ## Where it fails
 1. **Agricultural & natural vegetation overlap (Fine-tuned ResNet18):** Nearly all remaining errors in the seed-42 fine-tuned model occur between `PermanentCrop`, `AnnualCrop`, `HerbaceousVegetation`, and `Pasture`. Specifically, `PermanentCrop` has high recall (0.9860) but the lowest precision (**0.9250**, ~40 false positives), indicating the model over-predicts `PermanentCrop` when `AnnualCrop` (0.9567 recall) or `HerbaceousVegetation` (0.9600 recall) tiles exhibit similar row textures or seasonal color palettes.
