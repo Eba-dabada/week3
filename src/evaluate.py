@@ -52,7 +52,7 @@ def main(argv=None):
     parser.add_argument(
         "--split",
         choices=["val", "test"],
-        default="val",
+        default="test",
     )
     parser.add_argument(
         "--model",
