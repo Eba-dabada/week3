@@ -5,7 +5,7 @@
 **Validation result (released checkpoint, fixed evaluation transform):** **0.9860 macro F1** (98.63% accuracy) across 5,400 validation images. The model and checkpoint were chosen on this same split, so the number is slightly optimistic for new data.
 **Headline metric:** **Macro F1**, because EuroSAT class counts vary by 1.5× (400 to 600 images per class in the 20% validation split, e.g., `Pasture` has 400 vs. `Forest` at 600). Macro F1 weights every land-use class equally so high accuracy on larger classes cannot mask weak performance on smaller ones.
 
-![Recommended model confusion matrix](results/val/finetune.png)
+![Recommended model confusion matrix](results/val/finetune_s42.png)
 
 ## Problem
 A team has a pile of images to sort into categories. Doing it by hand is slow, and someone has said "just use a pretrained model". The team wants to know three things before committing:
@@ -444,7 +444,7 @@ All error analysis below was run on the **seed-42** released checkpoints evaluat
 ### Validation confusion matrices (seed 42)
 | Small CNN (scratch) | Frozen ResNet18 + head | Fine-Tuned ResNet18 (Recommended) |
 | :---: | :---: | :---: |
-| ![Small CNN validation confusion matrix](results/val/eurosat.png) | ![Frozen ResNet18 validation confusion matrix](results/val/frozen.png) | ![Fine-Tuned ResNet18 validation confusion matrix](results/val/finetune.png) |
+| ![Small CNN validation confusion matrix](results/val/cnn_s42_check.png) | ![Frozen ResNet18 validation confusion matrix](results/val/frozen_s42_check.png) | ![Fine-Tuned ResNet18 validation confusion matrix](results/val/finetune_s42_check.png) |
 
 ## Where it fails
 1. **Agricultural & natural vegetation (Fine-tuned ResNet18):** The four lowest-F1 classes are all farmland or vegetation: `PermanentCrop` (F1 0.9726, recall 0.9600, 20 of 500 tiles missed), `AnnualCrop` (0.9774, recall 0.9733, 16 of 600 missed), `HerbaceousVegetation` (0.9784, 10 of 600 missed) and `Pasture` (0.9788, 8 of 400 missed). Together they account for 54 of the 74 validation errors (73%) by true label. 
@@ -508,7 +508,7 @@ All three River→Highway tiles contain both a river and a road, so these may be
 | row 2, col 3 | Highway | River |
 | row 2, col 4 | PermanentCrop | HerbaceousVegetation |
 
-**Reason (hypothesis):** The small CNN works on the native 64×64 tile with a single 3×3 convolution, so each filter sees only a few pixels at a time. Five of its eight errors involve Highway or River, three of them confusing the two with each other, which fits a model that cannot follow thin linear structures across the tile. The ResNets get the same pixels upscaled to 224×224 and have deeper, pretrained filters. Resolution alone is not the explanation, since upscaling adds no information; the experiment below tests this.
+**Reason (hypothesis):** The small CNN works on the native 64×64 tile with a single 3×3 convolution, so each filter sees only a few pixels at a time. Five of its eight errors involve Highway or River, three of them confusing the two with each other, which fits a model that cannot follow thin linear structures across the tile. The ResNets get the same pixels upscaled to 224×224 and have deeper, pretrained filters. Resolution alone is not the explanation, since upscaling adds no information.
 
 
 ## Limitations
