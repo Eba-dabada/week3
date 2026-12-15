@@ -35,8 +35,8 @@ MODEL_REGISTRY = {
     "finetune": (FineTune, get_finetune_prediction, get_finetune_metrics),
 }
 def build_eval_transform(model_name: str, checkpoint: dict)->  torch.nn.Module:
-    # if model_name in ("frozen", "finetune"):
-    #     return ResNet18_Weights.DEFAULT.transforms()
+    if model_name in ("frozen", "finetune"):
+        return ResNet18_Weights.DEFAULT.transforms()
     input_size = checkpoint["input_size"]
     size = (input_size, input_size) if isinstance(input_size, int) else tuple(input_size)
     return v2.Compose([
