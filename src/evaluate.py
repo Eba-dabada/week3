@@ -10,6 +10,7 @@ from src.finetune import FineTune, get_metrics as get_finetune_metrics, get_pred
 from src.split import split_data
 from sklearn.metrics import ConfusionMatrixDisplay, classification_report, confusion_matrix
 import matplotlib.pyplot as plt
+from torchvision.models import ResNet18_Weights
 
 def build_model(model_name: str, num_classes: int = 10) -> torch.nn.Module:
     if model_name == "eurosat":
@@ -33,7 +34,9 @@ MODEL_REGISTRY = {
     "frozen": (New_Head, get_frozen_prediction, get_frozen_metrics),
     "finetune": (FineTune, get_finetune_prediction, get_finetune_metrics),
 }
-def build_eval_transform(checkpoint:dict)->  v2.Compose:
+def build_eval_transform(model_name: str, checkpoint: dict)->  torch.nn.Module:
+    # if model_name in ("frozen", "finetune"):
+    #     return ResNet18_Weights.DEFAULT.transforms()
     input_size = checkpoint["input_size"]
     size = (input_size, input_size) if isinstance(input_size, int) else tuple(input_size)
     return v2.Compose([
@@ -64,7 +67,7 @@ def main(argv=None):
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     print("Checkpoint keys:", list(checkpoint.keys()))
 
-    eval_transform = build_eval_transform(checkpoint)
+    eval_transform = build_eval_transform(args.model, checkpoint)
     _, val_loader, test_loader, num_classes, split_class_names = split_data(
         data_dir=args.data_dir,
         eval_transform=eval_transform,
