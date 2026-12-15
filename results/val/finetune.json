@@ -1,0 +1,81 @@
+{
+  "metrics": {
+    "accuracy": 0.9862962962962963,
+    "f1": 0.9859552686766844
+  },
+  "per_class": {
+    "AnnualCrop": {
+      "precision": 0.9815126050420168,
+      "recall": 0.9733333333333334,
+      "f1-score": 0.9774058577405857,
+      "support": 600.0
+    },
+    "Forest": {
+      "precision": 0.9884488448844885,
+      "recall": 0.9983333333333333,
+      "f1-score": 0.9933665008291874,
+      "support": 600.0
+    },
+    "HerbaceousVegetation": {
+      "precision": 0.9735973597359736,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.978441127694859,
+      "support": 600.0
+    },
+    "Highway": {
+      "precision": 0.974609375,
+      "recall": 0.998,
+      "f1-score": 0.9861660079051383,
+      "support": 500.0
+    },
+    "Industrial": {
+      "precision": 0.9900596421471173,
+      "recall": 0.996,
+      "f1-score": 0.9930209371884346,
+      "support": 500.0
+    },
+    "Pasture": {
+      "precision": 0.9775561097256857,
+      "recall": 0.98,
+      "f1-score": 0.978776529338327,
+      "support": 400.0
+    },
+    "PermanentCrop": {
+      "precision": 0.9856262833675564,
+      "recall": 0.96,
+      "f1-score": 0.9726443768996961,
+      "support": 500.0
+    },
+    "Residential": {
+      "precision": 0.998330550918197,
+      "recall": 0.9966666666666667,
+      "f1-score": 0.9974979149291076,
+      "support": 600.0
+    },
+    "River": {
+      "precision": 0.9979633401221996,
+      "recall": 0.98,
+      "f1-score": 0.9889001009081736,
+      "support": 500.0
+    },
+    "SeaLake": {
+      "precision": 0.9933333333333333,
+      "recall": 0.9933333333333333,
+      "f1-score": 0.9933333333333333,
+      "support": 600.0
+    },
+    "accuracy": 0.9862962962962963,
+    "macro avg": {
+      "precision": 0.9861037444276569,
+      "recall": 0.9859,
+      "f1-score": 0.9859552686766844,
+      "support": 5400.0
+    },
+    "weighted avg": {
+      "precision": 0.9863491445476142,
+      "recall": 0.9862962962962963,
+      "f1-score": 0.9862783636856104,
+      "support": 5400.0
+    }
+  }
+}
